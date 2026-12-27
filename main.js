@@ -3346,7 +3346,7 @@
   const copyEmailBadge = document.getElementById('copy-email-badge');
   if (copyEmailBtn && copyEmailBadge) {
     copyEmailBtn.addEventListener('click', async () => {
-      const email = copyEmailBtn.dataset.email || 'hello@aarav.studio';
+      const email = copyEmailBtn.dataset.email || 'prasannaramcollege@gmail.com';
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(email);
