@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AARAV.STUDIO — Creative Technologist & Interactive Systems</title>
+  <link rel="stylesheet" href="vendor/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       1. KINETIC STAR PRISM PRELOADER — Monumental Poster + Orbital Starburst
+       ========================================================= -->
+  <div class="iris-loader" id="iris-loader" aria-hidden="true">
+    <!-- Dual-Tone Native SVG Starburst Shutter (Warm Paper + Matte Persimmon Band) -->
+    <svg class="prism-shutter-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <!-- Outer Persimmon Curtain Mask -->
+        <mask id="prism-mask-persimmon">
+          <rect x="-500" y="-500" width="2000" height="2000" fill="#ffffff" />
+          <g id="prism-cut-persimmon" transform="translate(500 500) rotate(0) scale(0)">
+            <path d="M 0,-100 C 16,-36 36,-16 100,0 C 36,16 16,36 0,100 C -16,36 -36,16 -100,0 C -36,-16 -16,-36 0,-100 Z" fill="#000000" />
+          </g>
+        </mask>
+        <!-- Inner Warm Sunlit Paper Curtain Mask (opens 110ms ahead to reveal bold Persimmon Starband!) -->
+        <mask id="prism-mask-paper">
+          <rect x="-500" y="-500" width="2000" height="2000" fill="#ffffff" />
+          <g id="prism-cut-paper" transform="translate(500 500) rotate(0) scale(0)">
+            <path d="M 0,-100 C 16,-36 36,-16 100,0 C 36,16 16,36 0,100 C -16,36 -36,16 -100,0 C -36,-16 -16,-36 0,-100 Z" fill="#000000" />
+          </g>
+        </mask>
+      </defs>
+
+      <!-- Layer 1: Flat Matte Hero Persimmon Starband Curtain -->
+      <rect x="-500" y="-500" width="2000" height="2000" fill="#d94814" mask="url(#prism-mask-persimmon)" />
+      <!-- Layer 2: Warm Sunlit Paper Foreground Curtain -->
+      <rect x="-500" y="-500" width="2000" height="2000" fill="#f6efe4" mask="url(#prism-mask-paper)" />
+    </svg>
+
+    <!-- 60fps Canvas 2D Orbital Starlight & Paper-Cutout Gravity Particles -->
+    <canvas class="prism-canvas" id="prism-canvas" aria-hidden="true"></canvas>
+
+    <!-- Monumental Kinetic Poster Stage -->
+    <div class="prism-stage" id="iris-hud">
+      <!-- Centerpiece: Sculptural Counter-Spinning Star Prism -->
+      <div class="prism-center-row" id="prism-center-row">
+        <div class="prism-star-core-wrap" id="prism-star-core-wrap">
+          <!-- Shockwave Pulse Ring on Ignition -->
+          <span class="prism-shockwave" id="prism-shockwave"></span>
+          <svg class="prism-star-svg" viewBox="0 0 200 200" width="164" height="164" fill="none">
+            <!-- Outer Espresso Wireframe Star -->
+            <path
+              class="prism-star-outer"
+              id="prism-star-outer"
+              d="M 100,8 C 114,68 132,86 192,100 C 132,114 114,132 100,192 C 86,132 68,114 8,100 C 68,86 86,68 100,8 Z"
+              stroke="#1c1411"
+              stroke-width="2"
+              fill="none"
+            />
+            <!-- Mid Marigold Kinetic Star -->
+            <path
+              class="prism-star-mid"
+              id="prism-star-mid"
+              d="M 100,26 C 111,72 128,89 174,100 C 128,111 111,128 100,174 C 89,128 72,111 26,100 C 72,89 89,72 100,26 Z"
+              fill="#f28c28"
+            />
+            <!-- Inner Flat Matte Hero Persimmon Star -->
+            <path
+              class="prism-star-inner"
+              id="prism-star-inner"
+              d="M 100,36 C 109,75 125,91 164,100 C 125,109 109,125 100,164 C 91,125 75,109 36,100 C 75,91 91,75 100,36 Z"
+              fill="#d94814"
+            />
+            <!-- Center Sunlit Ivory Spark -->
+            <path
+              class="prism-star-spark"
+              id="prism-star-spark"
+              d="M 100,82 C 103,94 106,97 118,100 C 106,103 103,106 100,118 C 97,106 94,103 82,100 C 94,97 97,94 100,82 Z"
+              fill="#fbf7f0"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Edge-to-Edge Kinetic Star Progress Rail -->
+    <div class="prism-footer-rail" id="prism-footer-rail">
+      <div class="prism-rail-meta">
+        <span class="prism-rail-label">PORTFOLIO · CHENNAI</span>
+        <span class="iris-counter" id="iris-counter">00</span>
+      </div>
+      <div class="prism-rail-track">
+        <span class="prism-rail-fill" id="prism-rail-fill">
+          <span class="prism-rail-star" aria-hidden="true">✦</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Floating Cursor Pill for Showcase Cards -->
+  <div class="work-cursor" id="work-cursor" aria-hidden="true">
+    <span>Inspect</span>
+    <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+      <path d="M2 10L10 2M10 2H3.5M10 2V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <!-- Bespoke Studio-Craft Custom Cursor (Cut-Paper Pointer Arrow -> Blooming Star Seal) -->
+  <div class="studio-cursor" id="studio-cursor" aria-hidden="true">
+    <div class="sc-halo" id="sc-halo">
+      <svg class="sc-halo-svg" viewBox="0 0 60 60" fill="none">
+        <circle class="sc-halo-fill" cx="30" cy="30" r="21" />
+        <circle class="sc-halo-ring" cx="30" cy="30" r="21" stroke-width="1.5" stroke-dasharray="18 7 8 7" />
+        <path class="sc-halo-ticks" d="M30 3.5V9M30 51V56.5M3.5 30H9M51 30H56.5" stroke-width="1.75" stroke-linecap="round" />
+      </svg>
+    </div>
+    <div class="sc-core" id="sc-core">
+      <svg class="sc-core-svg" viewBox="0 0 24 24" fill="none">
+        <!-- Resting: Sleek Cut-Paper Editorial Pointer Arrow (exact tip hotspot at 12,12) -->
+        <g class="sc-core-arrow">
+          <path class="sc-arrow-body" d="M12 12L12.8 31.8L17.9 26.3L26.5 25.4L12 12Z" />
+          <path class="sc-arrow-spark" d="M18.2 21.8L19.1 24.1L21.4 25L19.1 25.9L18.2 28.2L17.3 25.9L15 25L17.3 24.1L18.2 21.8Z" />
+        </g>
+        <!-- Hover: Blooming Persimmon 4-Point Studio Star -->
+        <path class="sc-core-star" d="M12 1.2L14.5 9.5L22.8 12L14.5 14.5L12 22.8L9.5 14.5L1.2 12L9.5 9.5L12 1.2Z" />
+        <circle class="sc-core-pin" cx="12" cy="12" r="1.8" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. FLOATING ROUNDED NAVIGATION (Zero Stiff Bar!)
+       ========================================================= -->
+  <header class="floating-header" id="site-header">
+    <!-- Left: Floating Capsule with Gliding Liquid Indicator -->
+    <nav class="nav-capsule" id="nav-capsule" aria-label="Primary navigation">
+      <div class="nav-glider" id="nav-glider" aria-hidden="true"></div>
+      <a href="#top" class="nav-item is-active">Home</a>
+      <a href="#work" class="nav-item">Works</a>
+      <a href="#skills" class="nav-item">Skills</a>
+      <a href="#experience" class="nav-item">Exp</a>
+      <a href="#contact" class="nav-item">About</a>
+    </nav>
+
+    <!-- Center: Compact Monogram Wordmark -->
+    <a href="#top" class="brand-float" aria-label="Prasanna Ram SJ Home">
+      PR<span class="brand-serif">.sj</span>
+    </a>
+
+    <!-- Right: Live Clock + Original Magnetic Sunburst CTA Pill -->
+    <div class="header-right">
+      <span class="clock-chip" id="live-clock">IST --:--</span>
+      <a href="#contact" class="sun-cta" id="sun-cta">
+        <span class="sun-cta-glow" aria-hidden="true"></span>
+        <span class="sun-cta-text-track">
+          <span class="sun-cta-label label-a">Let's Build</span>
+          <span class="sun-cta-label label-b" aria-hidden="true">Say Hello</span>
+        </span>
+        <span class="sun-cta-orb" aria-hidden="true">
+          <svg class="sun-cta-star" width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         3. WARM SUNLIT HERO — Rounded Energy + Botanical Depth Layering
+         ========================================================= -->
+    <section class="hero-section" id="hero">
+      <!-- Warm Golden-Hour Ambient Glow -->
+      <div class="hero-sun-halo" aria-hidden="true"></div>
+
+      <!-- Top Editorial Row: Poetic Caption -->
+      <div class="hero-top-row">
+        <div class="editorial-note">
+          <p>craft stays where the light falls.</p>
+          <p class="editorial-note-sub">creative technologist &amp; interactive systems</p>
+        </div>
+      </div>
+
+      <!-- Centerpiece: Giant Typography + Botanical Cutout + Playful Interactive Tokens -->
+      <div class="hero-stage">
+        <!-- Personal Floating Studio Tags -->
+        <div class="float-token token-left" data-tdx="26" data-tdy="18" aria-hidden="true">
+          <span class="token-pulse"></span>
+          <span>Chennai, Tamil Nadu</span>
+        </div>
+        <div class="float-token token-left-sub" data-tdx="-22" data-tdy="22" aria-hidden="true">
+          <span class="token-star">✦</span>
+          <span>Web · Cybersecurity</span>
+        </div>
+        <div class="float-token token-right-top" data-tdx="-24" data-tdy="-16" aria-hidden="true">
+          <span class="token-star">✦</span>
+          <span>CIT · CSE Builder</span>
+        </div>
+
+        <!-- Right Interactive Spinning Sunburst Medallion Button -->
+        <button type="button" class="sun-medallion" id="sun-medallion" aria-label="Swap studio paper cutouts">
+          <svg class="medallion-svg" viewBox="0 0 120 120" width="96" height="96" fill="none">
+            <path id="medallion-circle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+            <text class="medallion-ring-text">
+              <textPath href="#medallion-circle" startOffset="0%">CLICK TO SWAP • STUDIO ICONS • </textPath>
+            </text>
+            <path class="medallion-star" d="M60 38L64.5 55.5L82 60L64.5 64.5L60 82L55.5 64.5L38 60L55.5 55.5L60 38Z" fill="#d94814" />
+          </svg>
+          <span class="medallion-badge" id="medallion-badge" aria-hidden="true">SWAP ✦ 1/3</span>
+        </button>
+
+        <h1 class="hero-display" aria-label="Crafting Digital Warmth">
+          <span class="hero-line-mask"><span class="hero-line line-main">CRAFTING</span></span>
+          <span class="hero-line-mask"><span class="hero-line line-sub">DIGITAL <em class="hero-serif-word">warmth</em></span></span>
+        </h1>
+
+        <!-- Independent Interactive Paper-Cutout Shapes Orbiting the Face Sketch -->
+        <div class="paper-shapes-layer" id="paper-shapes-layer" aria-hidden="true">
+          <!-- 1. Burnt Persimmon 4-Point Paper Sparkle Star -->
+          <div class="paper-shape ps-star" data-dx="-62" data-dy="-46" data-rot="18">
+            <svg viewBox="0 0 80 80" width="68" height="68" fill="none">
+              <path d="M40 4 L48 30 L76 40 L48 50 L40 76 L32 50 L4 40 L32 30 Z" fill="#d94814" stroke="#fbf7f0" stroke-width="5" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <!-- 2. Marigold Jagged Paper Sunburst -->
+          <div class="paper-shape ps-sun" data-dx="52" data-dy="36" data-rot="-22">
+            <svg viewBox="0 0 90 90" width="76" height="76" fill="none">
+              <path d="M45 6 L52 24 L70 14 L63 32 L84 35 L68 48 L82 64 L62 63 L64 83 L47 71 L35 86 L33 66 L13 72 L24 55 L6 46 L25 38 L14 20 L34 26 Z" fill="#f28c28" stroke="#fbf7f0" stroke-width="4.5" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <!-- 3. Cut-Paper Pixel Cursor Arrow -->
+          <div class="paper-shape ps-cursor" data-dx="-76" data-dy="-54" data-rot="20">
+            <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+              <path d="M12 8 L52 28 L34 34 L44 50 L36 55 L26 39 L16 50 Z" fill="#fbf7f0" stroke="#1c1411" stroke-width="4.5" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <!-- 4. Torn Cream Paper Code Stamp </> -->
+          <div class="paper-shape ps-code" data-dx="-54" data-dy="44" data-rot="-14">
+            <span class="paper-stamp-pill">&lt;/&gt;</span>
+          </div>
+          <!-- 5. Persimmon Scalloped Paper Seal -->
+          <div class="paper-shape ps-scallop" data-dx="66" data-dy="-40" data-rot="24">
+            <svg viewBox="0 0 72 72" width="56" height="56" fill="none">
+              <circle cx="36" cy="36" r="24" fill="#d94814" stroke="#fbf7f0" stroke-width="5" stroke-dasharray="10 6" />
+              <circle cx="36" cy="36" r="8" fill="#fbf7f0" />
+            </svg>
+          </div>
+          <!-- 6. Espresso Hand-Cut Squiggle Wave -->
+          <div class="paper-shape ps-squiggle" data-dx="58" data-dy="42" data-rot="-16">
+            <svg viewBox="0 0 96 42" width="78" height="34" fill="none">
+              <path d="M8 26 C18 8, 30 8, 40 24 C50 38, 62 38, 72 20 C78 10, 84 10, 88 18" stroke="#fbf7f0" stroke-width="13" stroke-linecap="round" />
+              <path d="M8 26 C18 8, 30 8, 40 24 C50 38, 62 38, 72 20 C78 10, 84 10, 88 18" stroke="#1c1411" stroke-width="6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <!-- 7. Pressed Sage-Olive Cut-Paper Leaves -->
+          <div class="paper-shape ps-leaf" data-dx="44" data-dy="-32" data-rot="12">
+            <svg viewBox="0 0 84 64" width="68" height="52" fill="none">
+              <path d="M10 52 C14 22, 38 10, 62 14 C56 36, 36 52, 10 52 Z" fill="#5d7648" stroke="#fbf7f0" stroke-width="4.5" stroke-linejoin="round" />
+              <path d="M24 56 C38 36, 60 32, 78 40 C68 56, 46 62, 24 56 Z" fill="#8fa675" stroke="#fbf7f0" stroke-width="4.5" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <!-- 8. Marigold Cut-Paper Crescent Arc -->
+          <div class="paper-shape ps-crescent" data-dx="-68" data-dy="50" data-rot="-24">
+            <svg viewBox="0 0 70 70" width="54" height="54" fill="none">
+              <path d="M48 12 A24 24 0 1 0 54 52 A18 18 0 1 1 48 12 Z" fill="#f28c28" stroke="#fbf7f0" stroke-width="4.5" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <!-- 9. Torn Kraft Masking Tape Strip -->
+          <div class="paper-shape ps-tape" data-dx="-44" data-dy="-34" data-rot="10">
+            <span class="paper-tape-strip"></span>
+          </div>
+        </div>
+
+        <!-- Foreground Hand-Drawn Editorial Face Sketch Cutout -->
+        <div class="hero-cutout-layer" id="hero-cutout">
+          <!-- Tactile Cut-Paper Manga Speech Bubble (Pops up above head after hero settles) -->
+          <div class="hero-speech-bubble" id="hero-speech-bubble" aria-label="Konnichiwa, Prasanna desu!">
+            <span class="hero-speech-jp" aria-hidden="true">こんにちは ✦</span>
+            <span class="hero-speech-text">Konnichiwa, Prasanna desu!</span>
+            <svg class="hero-speech-tail" viewBox="0 0 22 16" width="22" height="16" fill="none" aria-hidden="true">
+              <path d="M2 0 L8 14 L20 0 Z" fill="#fbf7f0" />
+              <path d="M2 0 L8 14 L20 0" stroke="#1c1411" stroke-width="2.2" stroke-linejoin="miter" />
+            </svg>
+          </div>
+          <img
+            src="assets/hero-line-sketch.png"
+            alt="Simple flat 2D black-and-white cartoon face with solid black hair on torn white paper"
+            class="hero-botanical-img"
+            width="864"
+            height="1152"
+          />
+        </div>
+        <!-- Sculptural Sweeping Interactive Ribbon Weaving Through Centerpiece (z:4) -->
+        <div class="woven-ribbon-wrap" id="woven-ribbon-wrap" aria-hidden="true">
+          <svg class="woven-ribbon-svg" viewBox="0 0 1600 620" fill="none" preserveAspectRatio="none">
+            <defs>
+              <filter id="ribbonShadow" x="-10%" y="-20%" width="120%" height="150%">
+                <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#1c1411" flood-opacity="0.2" />
+              </filter>
+            </defs>
+            <path
+              id="woven-ribbon-glow"
+              d="M -140 500 C 140 470, 260 125, 560 165 C 830 200, 820 465, 1140 420 C 1380 385, 1480 265, 1740 530"
+              stroke="rgba(242, 140, 40, 0.28)"
+              stroke-width="70"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <path
+              id="woven-ribbon-path"
+              d="M -140 500 C 140 470, 260 125, 560 165 C 830 200, 820 465, 1140 420 C 1380 385, 1480 265, 1740 530"
+              stroke="#1c1411"
+              stroke-width="62"
+              stroke-linecap="round"
+              fill="none"
+              filter="url(#ribbonShadow)"
+            />
+            <text class="woven-ribbon-text" dy="9">
+              <textPath href="#woven-ribbon-path" startOffset="0%" id="woven-ribbon-tp">
+                DESIGNED WITH SOUL &nbsp;✦&nbsp; BUILT IN CODE &nbsp;✦&nbsp; ZERO TEMPLATES &nbsp;✦&nbsp; INTERACTIVE CRAFT &nbsp;✦&nbsp; DESIGNED WITH SOUL &nbsp;✦&nbsp; BUILT IN CODE &nbsp;✦&nbsp; ZERO TEMPLATES &nbsp;✦&nbsp; INTERACTIVE CRAFT &nbsp;✦&nbsp; DESIGNED WITH SOUL &nbsp;✦&nbsp; BUILT IN CODE &nbsp;✦&nbsp; ZERO TEMPLATES &nbsp;✦&nbsp;
+              </textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Studio Colophon Pill + Full-Experience Scroll Cue -->
+      <div class="hero-bottom-stack">
+        <div class="hero-utility-row">
+          <div class="replay-pill studio-colophon-pill" id="availability-pill">
+            <svg class="colophon-star" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 1 Q13.8 10.2 23 12 Q13.8 13.8 12 23 Q10.2 13.8 1 12 Q10.2 10.2 12 1 Z" fill="#d94814"/>
+            </svg>
+            <span class="colophon-edition">EDITION 2026</span>
+            <span class="colophon-sep" aria-hidden="true">·</span>
+            <em class="colophon-serif">Handcrafted in Code</em>
+          </div>
+          <span class="scroll-hint">Scroll to explore the full experience ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. ALIVE KINETIC CRAFT MANIFESTO — Paper Backdrop, Drifting Watermarks & Expanding Pills
+         ========================================================= -->
+    <section class="manifesto-section" id="manifesto">
+      <!-- Scroll-reactive warm sunlit aura + drifting giant ghosted typography -->
+      <div class="manifesto-aura" id="manifesto-aura" aria-hidden="true"></div>
+      <div class="manifesto-bg-marquee" aria-hidden="true">
+        <div class="mf-bg-track mf-bg-track-a" id="mf-bg-a">CRAFT · MOTION · PHYSICS · SYSTEMS · CRAFT · MOTION · PHYSICS · SYSTEMS ·</div>
+        <div class="mf-bg-track mf-bg-track-b" id="mf-bg-b">HANDMADE · IN · CODE · ZERO · TEMPLATES · HANDMADE · IN · CODE · ZERO · TEMPLATES ·</div>
+      </div>
+
+      <!-- 4 Orbiting Cut-Paper Accents Scrubbed to Scroll -->
+      <div class="mf-shapes-layer" aria-hidden="true">
+        <div class="mf-shape mf-s1">
+          <svg viewBox="0 0 80 80" width="64" height="64" fill="none">
+            <path d="M40 4 L48 30 L76 40 L48 50 L40 76 L32 50 L4 40 L32 30 Z" fill="#d94814" stroke="#fbf7f0" stroke-width="5" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="mf-shape mf-s2">
+          <svg viewBox="0 0 84 84" width="66" height="66" fill="none">
+            <circle cx="42" cy="42" r="28" fill="#f28c28" stroke="#fbf7f0" stroke-width="5" stroke-dasharray="11 6" />
+            <circle cx="42" cy="42" r="9" fill="#fbf7f0" />
+          </svg>
+        </div>
+        <div class="mf-shape mf-s3">
+          <span class="mf-stamp">CRAFTED · 60FPS</span>
+        </div>
+        <div class="mf-shape mf-s4">
+          <svg viewBox="0 0 96 42" width="80" height="36" fill="none">
+            <path d="M8 26 C18 8, 30 8, 40 24 C50 38, 62 38, 72 20 C78 10, 84 10, 88 18" stroke="#fbf7f0" stroke-width="13" stroke-linecap="round" />
+            <path d="M8 26 C18 8, 30 8, 40 24 C50 38, 62 38, 72 20 C78 10, 84 10, 88 18" stroke="#1c1411" stroke-width="6" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="manifesto-shell" id="manifesto-shell">
+        <div class="manifesto-progress-track" aria-hidden="true">
+          <div class="manifesto-progress-bar" id="manifesto-bar"></div>
+        </div>
+
+        <div class="manifesto-top-meta">
+          <span class="meta-chip">PHILOSOPHY</span>
+          <span class="meta-scroll-pct" id="manifesto-pct">00%</span>
+        </div>
+
+        <p class="manifesto-headline" id="manifesto-headline">
+          I craft
+          <span class="inline-pill ip-1" aria-hidden="true">
+            <span class="ip-inner ip-persimmon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor"/></svg>
+              <span>60FPS</span>
+            </span>
+          </span>
+          interfaces that feel
+          <em class="manifesto-serif">handmade</em>,
+          move like
+          <span class="inline-pill ip-2" aria-hidden="true">
+            <span class="ip-inner ip-marigold">
+              <span>CINEMA</span>
+              <svg width="16" height="16" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H3.5M10 2V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+          </span>
+          and refuse to look
+          <span class="inline-pill ip-3" aria-hidden="true">
+            <span class="ip-inner ip-espresso">
+              <span>ZERO SLOP</span>
+            </span>
+          </span>
+          generated.
+        </p>
+
+        <div class="manifesto-pills-row">
+          <span class="soft-fact-pill">Tight Engineering</span>
+          <span class="soft-fact-pill">Expressive Typography</span>
+          <span class="soft-fact-pill">Tactile Physics</span>
+          <span class="soft-fact-pill">Original Visual Worlds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SELECTED WORKS — Sculptural Curved-Path Scroll Journey
+         ========================================================= -->
+    <section class="works-section" id="work">
+      <div class="works-stage" id="works-stage">
+        <div class="works-header">
+          <div>
+            <span class="meta-chip">CRAFT THREAD · SCROLL TO TRACE</span>
+            <h2 class="works-title">SELECTED <em class="works-title-serif">works</em></h2>
+          </div>
+          <div class="works-counter-wrap">
+            <span class="works-counter" id="works-counter">01 / 04</span>
+            <p class="works-sub">Follow the curved craft thread down the studio archive—each bend unlocks a build. Click any folio for its interactive case study.</p>
+          </div>
+        </div>
+
+        <div class="works-journey" id="works-journey">
+          <!-- Winding Sculptural SVG Curve Drawn Live on Scroll -->
+          <svg
+            class="works-curve-svg"
+            id="works-curve-svg"
+            viewBox="0 0 1200 1800"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="worksCurveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d94814" />
+                <stop offset="50%" stop-color="#f28c28" />
+                <stop offset="100%" stop-color="#1c1411" />
+              </linearGradient>
+              <filter id="worksOrbGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#d94814" flood-opacity="0.45" />
+              </filter>
+            </defs>
+
+            <!-- Subtle Dashed Blueprint Guide Path -->
+            <path
+              id="works-curve-ghost"
+              d="M 600 20 C 920 120, 920 340, 600 450 C 280 560, 280 780, 600 900 C 920 1020, 920 1240, 600 1350 C 280 1460, 320 1660, 600 1780"
+              stroke="rgba(28, 20, 17, 0.14)"
+              stroke-width="3"
+              stroke-dasharray="8 11"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <!-- Warm Sunlit Glow Trail -->
+            <path
+              id="works-curve-glow"
+              d="M 600 20 C 920 120, 920 340, 600 450 C 280 560, 280 780, 600 900 C 920 1020, 920 1240, 600 1350 C 280 1460, 320 1660, 600 1780"
+              stroke="rgba(242, 140, 40, 0.24)"
+              stroke-width="22"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <!-- Active Live-Drawn Persimmon-to-Espresso Thread -->
+            <path
+              id="works-curve-draw"
+              d="M 600 20 C 920 120, 920 340, 600 450 C 280 560, 280 780, 600 900 C 920 1020, 920 1240, 600 1350 C 280 1460, 320 1660, 600 1780"
+              stroke="url(#worksCurveGrad)"
+              stroke-width="6.5"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+
+          <!-- STOP 01 — Card Left / Editorial Stamp Right -->
+          <div class="work-stop stop-left" data-stop="0" data-world="#f3e9dc">
+            <div class="work-stop-card-col">
+              <article class="work-card" data-world="#f3e9dc" data-project="dart" data-idx="01" tabindex="0" role="button" aria-label="Open D.A.R.T case study">
+                <div class="work-card-mask">
+                  <div class="work-card-visual is-photo">
+                    <img class="work-card-photo" src="assets/projects/dart.png" alt="D.A.R.T — Decentralized Authentication and Record Tracking workspace" />
+                  </div>
+                </div>
+                <div class="work-meta">
+                  <div>
+                    <h3>D.A.R.T</h3>
+                    <p>Decentralized Authentication &amp; Record Tracking</p>
+                  </div>
+                  <span class="work-chip">Tezos Web3 ↗</span>
+                </div>
+              </article>
+            </div>
+            <div class="work-stop-axis">
+              <span class="work-node" data-node="0">01</span>
+            </div>
+            <div class="work-stop-note">
+              <span class="stop-stamp">2ND PLACE · WEB3WAVE HACKATHON</span>
+              <p class="stop-caption">Browser-side SHA-256 document verification anchored to Tezos Shadownet—zero file uploads, instant Match or Mismatch proof.</p>
+            </div>
+          </div>
+
+          <!-- STOP 02 — Editorial Stamp Left / Card Right -->
+          <div class="work-stop stop-right" data-stop="1" data-world="#f8ece0">
+            <div class="work-stop-note">
+              <span class="stop-stamp">TEAM CAPTAIN · ODSC × NEBIUS</span>
+              <p class="stop-caption">Source-verified research agent built for students—pairing bounded web and PDF reading with exact quotation checks and transparent evidence gaps.</p>
+            </div>
+            <div class="work-stop-axis">
+              <span class="work-node" data-node="1">02</span>
+            </div>
+            <div class="work-stop-card-col">
+              <article class="work-card" data-world="#f3efe8" data-project="fieldwork" data-idx="02" tabindex="0" role="button" aria-label="Open Fieldwork case study">
+                <div class="work-card-mask">
+                  <div class="work-card-visual is-photo">
+                    <img class="work-card-photo" src="assets/projects/fieldwork.png" alt="Fieldwork — Source-Verified Research Agent & Paper Workspace" loading="lazy" />
+                  </div>
+                </div>
+                <div class="work-meta">
+                  <div>
+                    <h3>FIELDWORK</h3>
+                    <p>Source-Verified Research Agent &amp; Paper Workspace</p>
+                  </div>
+                  <span class="work-chip">AI Agent ↗</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- STOP 03 — Card Left (Currently on the Workbench) / Editorial Stamp Right -->
+          <div class="work-stop stop-left" data-stop="2" data-world="#f4e6df">
+            <div class="work-stop-card-col">
+              <article class="work-card work-card--status" data-world="#f4e6df" data-idx="03" aria-label="Project 03 currently in progress">
+                <div class="work-card-mask">
+                  <div class="work-card-visual v-workbench">
+                    <div class="v-status-plate">
+                      <span class="v-crop v-crop-tl" aria-hidden="true">+</span>
+                      <span class="v-crop v-crop-tr" aria-hidden="true">+</span>
+                      <span class="v-crop v-crop-bl" aria-hidden="true">+</span>
+                      <span class="v-crop v-crop-br" aria-hidden="true">+</span>
+                      <div class="v-top">
+                        <span class="v-live-pill"><i class="v-live-dot" aria-hidden="true"></i>ACTIVE BUILD</span>
+                        <span>PLATE 03 · 2026</span>
+                      </div>
+                      <div class="v-status-center">
+                        <span class="v-status-kicker">CURRENTLY IN THE STUDIO</span>
+                        <div class="v-status-headline">ON THE <em>Workbench</em></div>
+                        <div class="v-draft-rule" aria-hidden="true"><span></span></div>
+                      </div>
+                      <div class="v-bot">
+                        <span>IN PROGRESS</span>
+                        <span>SHIPPING SOON</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="work-meta">
+                  <div>
+                    <h3>CURRENTLY IN PROGRESS</h3>
+                    <p>Active studio build on the workbench</p>
+                  </div>
+                  <span class="work-chip work-chip--muted">Building</span>
+                </div>
+              </article>
+            </div>
+            <div class="work-stop-axis">
+              <span class="work-node" data-node="2">03</span>
+            </div>
+            <div class="work-stop-note">
+              <span class="stop-stamp">IN THE STUDIO · BUILDING NOW</span>
+              <p class="stop-caption">Currently being engineered on the workbench—case study, live preview, and repository will land here the moment it ships.</p>
+            </div>
+          </div>
+
+          <!-- STOP 04 — Editorial Stamp Left / Card Right (Depends on the Future) -->
+          <div class="work-stop stop-right" data-stop="3" data-world="#efe6ea">
+            <div class="work-stop-note">
+              <span class="stop-stamp">OPEN PLATE · FUTURE EDITION</span>
+              <p class="stop-caption">An unexposed studio plate held open for whatever sparks next—future hackathon builds, experiments, and ideas yet to be imagined.</p>
+            </div>
+            <div class="work-stop-axis">
+              <span class="work-node" data-node="3">04</span>
+            </div>
+            <div class="work-stop-card-col">
+              <article class="work-card work-card--status" data-world="#efe6ea" data-idx="04" aria-label="Project 04 reserved for the future">
+                <div class="work-card-mask">
+                  <div class="work-card-visual v-future">
+                    <div class="v-status-plate v-status-plate--paper">
+                      <span class="v-crop v-crop-tl" aria-hidden="true">+</span>
+                      <span class="v-crop v-crop-tr" aria-hidden="true">+</span>
+                      <span class="v-crop v-crop-bl" aria-hidden="true">+</span>
+                      <span class="v-crop v-crop-br" aria-hidden="true">+</span>
+                      <span class="v-future-wm" aria-hidden="true">04</span>
+                      <div class="v-top">
+                        <span>UNEXPOSED PLATE</span>
+                        <span>FUTURE EDITION</span>
+                      </div>
+                      <div class="v-status-center">
+                        <span class="v-status-kicker">OPEN CANVAS</span>
+                        <div class="v-status-headline v-status-headline--dark">DEPENDS ON <em>the Future</em></div>
+                      </div>
+                      <div class="v-bot">
+                        <span>RESERVED SLOT</span>
+                        <span>TO BE WRITTEN ✦</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="work-meta">
+                  <div>
+                    <h3>DEPENDS ON THE FUTURE</h3>
+                    <p>Open slot reserved for what comes next</p>
+                  </div>
+                  <span class="work-chip work-chip--muted">Open Slot ✦</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5B. KINETIC PAPER-STRIP INTERLUDE — Counter-Scrolling Type Bands
+         ========================================================= -->
+    <div class="kinetic-interlude" id="kinetic-interlude" aria-hidden="true">
+      <div class="ki-band ki-band-top">
+        <div class="ki-track" id="ki-track-a">
+          <span class="ki-copy">BUILT TO BE FELT ✦ HANDMADE IN CODE ✦ 60FPS PHYSICS ✦&nbsp;</span>
+          <span class="ki-copy">BUILT TO BE FELT ✦ HANDMADE IN CODE ✦ 60FPS PHYSICS ✦&nbsp;</span>
+          <span class="ki-copy">BUILT TO BE FELT ✦ HANDMADE IN CODE ✦ 60FPS PHYSICS ✦&nbsp;</span>
+          <span class="ki-copy">BUILT TO BE FELT ✦ HANDMADE IN CODE ✦ 60FPS PHYSICS ✦&nbsp;</span>
+        </div>
+      </div>
+      <!-- Position B: Empty landing slot between the two stripes until the gold star drops in -->
+      <div class="ki-badge" id="ki-badge" aria-hidden="true"></div>
+      <div class="ki-band ki-band-bot">
+        <div class="ki-track" id="ki-track-b">
+          <span class="ki-copy">INTERACTIVE SYSTEMS ✦ ZERO TEMPLATES ✦ TACTILE CRAFT ✦&nbsp;</span>
+          <span class="ki-copy">INTERACTIVE SYSTEMS ✦ ZERO TEMPLATES ✦ TACTILE CRAFT ✦&nbsp;</span>
+          <span class="ki-copy">INTERACTIVE SYSTEMS ✦ ZERO TEMPLATES ✦ TACTILE CRAFT ✦&nbsp;</span>
+          <span class="ki-copy">INTERACTIVE SYSTEMS ✦ ZERO TEMPLATES ✦ TACTILE CRAFT ✦&nbsp;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single Traveling Gold Star: rides the curved Selected Works thread, then drops into Position B -->
+    <div class="traveling-gold-star" id="traveling-gold-star" aria-hidden="true">
+      <svg viewBox="0 0 80 80" width="60" height="60" fill="none">
+        <path d="M40 4 L48 30 L76 40 L48 50 L40 76 L32 50 L4 40 L32 30 Z" fill="#f28c28" stroke="#fbf7f0" stroke-width="5" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         6. STUDIO CRAFT TABLE (2D Physics Artifacts + Orbital Orrery + Floating Specimen Card)
+         ========================================================= -->
+    <section class="skills-section" id="skills">
+      <div class="skills-header">
+        <div>
+          <span class="meta-chip">STUDIO CRAFT TABLE · 20 ARTIFACTS</span>
+          <h2 class="skills-title">CODE, CRAFT &amp; <em class="skills-title-serif">teaching</em></h2>
+        </div>
+        <div class="skills-header-right">
+          <p class="skills-sub">Grab and fling any skill across the drafting table, switch formations into a live planetary orrery, or hover any piece to inspect its studio specimen card.</p>
+          <div class="table-controls-wrap">
+            <div class="table-mode-pill" role="group" aria-label="Formation mode">
+              <button type="button" class="table-mode-btn is-active" data-mode="orbit">Orbit</button>
+              <button type="button" class="table-mode-btn" data-mode="gravity">Gravity</button>
+              <button type="button" class="table-mode-btn" data-mode="archive">Archive</button>
+            </div>
+            <button type="button" class="table-shake-btn" id="table-shake-btn" title="Jolt all artifacts">Shake ✦</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track Filter Strip -->
+      <div class="table-filter-bar" role="group" aria-label="Filter skill track">
+        <button type="button" class="table-filter-chip is-active" data-filter="all">All <span>20</span></button>
+        <button type="button" class="table-filter-chip" data-filter="web"><i class="tf-dot tf-web"></i>Web Languages <span>06</span></button>
+        <button type="button" class="table-filter-chip" data-filter="motion"><i class="tf-dot tf-motion"></i>Motion &amp; UI <span>05</span></button>
+        <button type="button" class="table-filter-chip" data-filter="systems"><i class="tf-dot tf-systems"></i>Core &amp; Systems <span>05</span></button>
+        <button type="button" class="table-filter-chip" data-filter="teaching"><i class="tf-dot tf-teaching"></i>Teaching &amp; Tuition <span>04</span></button>
+        <span class="table-status-readout" id="table-status-readout">ORBITAL ORRERY · HOVER TO SLOW · GRAB TO TOSS</span>
+      </div>
+
+      <!-- Open-Paper Kinetic Drafting Stage (Edit any button's text or data-note directly!) -->
+      <div class="craft-table-stage" id="craft-table-stage" data-mode="orbit">
+        <!-- Printmaker Corner Crop Marks -->
+        <span class="crop-mark cm-tl" aria-hidden="true">+</span>
+        <span class="crop-mark cm-tr" aria-hidden="true">+</span>
+        <span class="crop-mark cm-bl" aria-hidden="true">+</span>
+        <span class="crop-mark cm-br" aria-hidden="true">+</span>
+
+        <!-- Ambient Editorial Watermark -->
+        <div class="table-watermark" aria-hidden="true">CRAFT <span>20</span></div>
+
+        <!-- Orbital Orrery Guide Rings + Central Sun Star (Visible in ORBIT mode) -->
+        <div class="orrery-guides" aria-hidden="true">
+          <div class="orrery-ring orrery-ring-1"></div>
+          <div class="orrery-ring orrery-ring-2"></div>
+          <div class="orrery-ring orrery-ring-3"></div>
+          <div class="orrery-core">
+            <span class="orrery-core-star">✦</span>
+            <span class="orrery-core-label">20 SKILLS</span>
+          </div>
+        </div>
+
+        <!-- 20 Bespoke Paper-Cutout Physical Skill Artifacts -->
+        <div class="artifacts-layer" id="artifacts-layer">
+          <!-- 01 · WEB LANGUAGES (Letterpress Woodblocks) -->
+          <button type="button" class="skill-artifact artifact-web is-accent" data-track="web" data-code="W.01" data-skill="HTML5" data-note="Semantic structure, accessible landmarks, and crisp document architecture.">
+            <span class="art-code">W.01</span><span class="art-name">HTML5</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-web" data-track="web" data-code="W.02" data-skill="CSS3" data-note="Editorial grid systems, fluid clamp() typography, custom masks, and micro-motion.">
+            <span class="art-code">W.02</span><span class="art-name">CSS3</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-web is-accent" data-track="web" data-code="W.03" data-skill="JAVASCRIPT" data-note="Interactive physics, DOM choreography, custom state machines, and zero-bloat UI.">
+            <span class="art-code">W.03</span><span class="art-name">JAVASCRIPT</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-web" data-track="web" data-code="W.04" data-skill="TYPESCRIPT" data-note="Type-safe component contracts and predictable front-end architecture.">
+            <span class="art-code">W.04</span><span class="art-name">TYPESCRIPT</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-web" data-track="web" data-code="W.05" data-skill="REACT" data-note="Modular interactive interfaces, custom hooks, and stateful web apps.">
+            <span class="art-code">W.05</span><span class="art-name">REACT</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-web" data-track="web" data-code="W.06" data-skill="NODE.JS" data-note="Lightweight backends, build tooling, automation scripts, and local APIs.">
+            <span class="art-code">W.06</span><span class="art-name">NODE.JS</span>
+          </button>
+
+          <!-- 02 · MOTION & UI (Notched Studio Tickets) -->
+          <button type="button" class="skill-artifact artifact-motion" data-track="motion" data-code="M.01" data-skill="GSAP" data-note="ScrollTrigger timelines, pinned narratives, and buttery 60fps easing.">
+            <span class="art-code">M.01</span><span class="art-name">GSAP</span><span class="art-star" aria-hidden="true">✦</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-motion is-ivory" data-track="motion" data-code="M.02" data-skill="CANVAS 2D" data-note="Procedural visuals, spring physics loops, and tactile interactive graphics.">
+            <span class="art-code">M.02</span><span class="art-name">CANVAS 2D</span><span class="art-star" aria-hidden="true">✦</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-motion" data-track="motion" data-code="M.03" data-skill="SVG CRAFT" data-note="Hand-drawn scroll paths, morphing iconography, and crisp geometric emblems.">
+            <span class="art-code">M.03</span><span class="art-name">SVG CRAFT</span><span class="art-star" aria-hidden="true">✦</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-motion is-ivory" data-track="motion" data-code="M.04" data-skill="TAILWIND" data-note="Rapid design-system tokens, responsive layouts, and tight spacing discipline.">
+            <span class="art-code">M.04</span><span class="art-name">TAILWIND</span><span class="art-star" aria-hidden="true">✦</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-motion" data-track="motion" data-code="M.05" data-skill="FIGMA" data-note="Art direction, typographic pairing, component systems, and visual prototyping.">
+            <span class="art-code">M.05</span><span class="art-name">FIGMA</span><span class="art-star" aria-hidden="true">✦</span>
+          </button>
+
+          <!-- 03 · CORE & SYSTEMS (Chamfered Blueprint Tags) -->
+          <button type="button" class="skill-artifact artifact-systems" data-track="systems" data-code="S.01" data-skill="PYTHON" data-note="Algorithmic problem solving, clean scripting, and rapid prototyping.">
+            <span class="art-code">SYS.01</span><span class="art-name">PYTHON</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-systems" data-track="systems" data-code="S.02" data-skill="C++" data-note="Data structures, memory awareness, and competitive-grade logic.">
+            <span class="art-code">SYS.02</span><span class="art-name">C++</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-systems" data-track="systems" data-code="S.03" data-skill="SQL" data-note="Relational schema design, clean queries, and structured data modeling.">
+            <span class="art-code">SYS.03</span><span class="art-name">SQL</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-systems" data-track="systems" data-code="S.04" data-skill="GIT" data-note="Disciplined branching, atomic commits, and smooth team collaboration.">
+            <span class="art-code">SYS.04</span><span class="art-name">GIT</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-systems" data-track="systems" data-code="S.05" data-skill="REST APIS" data-note="Clean endpoint contracts, async fetch flows, and resilient client integration.">
+            <span class="art-code">SYS.05</span><span class="art-name">REST APIS</span>
+          </button>
+
+          <!-- 04 · TEACHING & TUITION (Margin-Ruled Notebook Slips) -->
+          <button type="button" class="skill-artifact artifact-teaching" data-track="teaching" data-code="T.01" data-skill="TUITION CLASSES" data-note="1-on-1 and small-batch classes turning intimidating topics into clear mental models.">
+            <span class="art-code">CLASS 01</span><span class="art-name">Tuition Classes</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-teaching" data-track="teaching" data-code="T.02" data-skill="MATH & CS" data-note="Step-by-step foundations in algebra, calculus, and introductory programming.">
+            <span class="art-code">CLASS 02</span><span class="art-name">Math &amp; CS</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-teaching" data-track="teaching" data-code="T.03" data-skill="PEER MENTORING" data-note="Debugging alongside classmates, reviewing logic, and building confidence.">
+            <span class="art-code">CLASS 03</span><span class="art-name">Peer Mentoring</span>
+          </button>
+          <button type="button" class="skill-artifact artifact-teaching" data-track="teaching" data-code="T.04" data-skill="WORKSHOPS" data-note="Hands-on mini-sessions walking beginners from first line of code to live page.">
+            <span class="art-code">CLASS 04</span><span class="art-name">Workshops</span>
+          </button>
+        </div>
+
+        <!-- Subtle Drafting Floor Baseline -->
+        <div class="table-floor-bar" aria-hidden="true">
+          <span>DRAFTING FLOOR // DOUBLE-CLICK PAPER TO TOSS</span>
+          <span>04 ARCHETYPES · WOODBLOCK · TICKET · BLUEPRINT · NOTEBOOK</span>
+        </div>
+      </div>
+
+      <!-- Mobile Inline Specimen Readout (Shown on tap <= 880px) -->
+      <div class="mobile-specimen-bar" id="mobile-specimen-bar">
+        <span class="msb-tag" id="msb-tag">W.03 · WEB LANGUAGES</span>
+        <strong class="msb-title" id="msb-title">JAVASCRIPT</strong>
+        <p class="msb-note" id="msb-note">Tap any paper artifact above to inspect its studio craft note.</p>
+      </div>
+
+      <!-- Floating Velocity-Tilted Studio Specimen Card (Desktop hover companion) -->
+      <aside class="ledger-specimen-card" id="ledger-specimen-card" aria-hidden="true" data-active-track="web">
+        <div class="specimen-shell">
+          <div class="specimen-top">
+            <span id="spec-code-label">W.03 · WEB LANGUAGES</span>
+            <span id="spec-kind-label">WOODBLOCK</span>
+          </div>
+          <div class="specimen-skill-heading" id="spec-skill-title">JAVASCRIPT</div>
+
+          <div class="specimen-art-stack">
+            <div class="specimen-art specimen-art-web" data-specimen="web">
+              <div class="spec-code-line"><span class="sc-k">const</span> craft = <span class="sc-s">'handbuilt'</span>;</div>
+              <div class="spec-code-line"><span class="sc-k">export</span> &lt;<span class="sc-t">Studio</span> <span class="sc-a">fps</span>={60} /&gt;</div>
+              <div class="spec-code-bars"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="specimen-art specimen-art-motion" data-specimen="motion">
+              <svg viewBox="0 0 220 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 68 C 58 68, 72 14, 114 14 C 154 14, 166 64, 206 18" stroke="#f28c28" stroke-width="3" stroke-linecap="round"/>
+                <path d="M14 68 L 58 68 M114 14 L 154 14" stroke="rgba(251,247,240,0.32)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle cx="14" cy="68" r="4.5" fill="#fbf7f0"/>
+                <circle cx="114" cy="14" r="5" fill="#d94814" stroke="#fbf7f0" stroke-width="2"/>
+                <circle cx="206" cy="18" r="4.5" fill="#f28c28"/>
+              </svg>
+            </div>
+
+            <div class="specimen-art specimen-art-systems" data-specimen="systems">
+              <div class="spec-node-row">
+                <span class="spec-node">PY</span>
+                <span class="spec-link"></span>
+                <span class="spec-node spec-node-hot">C++</span>
+                <span class="spec-link"></span>
+                <span class="spec-node">SQL</span>
+              </div>
+              <div class="spec-metric">O(N LOG N) · CLEAN CONTRACTS</div>
+            </div>
+
+            <div class="specimen-art specimen-art-teaching" data-specimen="teaching">
+              <div class="spec-quote">“Explain it simply,<br/><em>master it deeply.</em>”</div>
+              <div class="spec-chalk-rule"></div>
+            </div>
+          </div>
+
+          <p class="specimen-caption" id="spec-skill-note">Interactive physics, DOM choreography, custom state machines, and zero-bloat UI.</p>
+        </div>
+      </aside>
+
+      <!-- =========================================================
+           6B. ARCHIVAL EXPERIENCE DECK (Stepped Folder Tabs + Fan-Tilt Stack + Optional Polaroid / Ticket Stub)
+           ========================================================= -->
+      <div class="exp-intro" id="experience">
+        <div>
+          <span class="meta-chip">EXPERIENCE &amp; EVENTS · SCROLL TO STACK</span>
+          <h3 class="deck-heading">Hackathons, sprints &amp; <em class="lab-title-serif">field notes.</em></h3>
+        </div>
+        <div class="exp-intro-meta">
+          <p class="exp-intro-sub">Every card is built as a standalone dossier—add a Polaroid photo when you have one, or use the Press-Pass stub when you don't.</p>
+          <div class="exp-progress-pill" aria-live="polite">
+            <span class="exp-progress-label">ACTIVE DOSSIER</span>
+            <strong id="exp-active-count">01 / 04</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- To switch any event between photo and photo-free: use .has-photo (with .exp-polaroid) or .no-photo (with .exp-ticket-stub) -->
+      <div class="experience-deck" id="experience-deck">
+
+        <!-- EVENT 01 · CIPHERCOP 2026 NATIONAL FINALS (3-PHOTO ARCHIVAL PRINT DECK) -->
+        <article class="exp-card exp-c1 has-photo" id="exp-card-1" data-exp-index="01">
+          <button type="button" class="exp-folder-tab tab-pos-1" data-jump-card="exp-card-1">
+            <span>01</span> · CIPHERCOP
+          </button>
+          <div class="exp-card-surface">
+            <div class="exp-card-top">
+              <div class="exp-meta-line">
+                <span class="exp-num">01 / 04</span>
+                <span class="exp-dot" aria-hidden="true">•</span>
+                <span class="exp-date">NOV 2026 · HYDERABAD</span>
+              </div>
+              <span class="exp-stamp-seal">NATIONAL FINALIST ✦</span>
+            </div>
+
+            <div class="exp-card-grid">
+              <div class="exp-copy-col">
+                <h4 class="exp-title">CIPHERCOP 2026</h4>
+                <p class="exp-role">Role: AI &amp; ML Model Engineer · Team of 4</p>
+                <p class="exp-desc">Engineered the AI/ML flood-risk prediction and camera detection model for FloodFront at the National Finals for AI in Public Safety &amp; Resilience. Walking into Hyderabad as a four-person finalist team was genuinely nerve-wracking, but demoing a live disaster-response model under finals pressure turned those nerves into an unforgettable rush.</p>
+                <div class="exp-tags">
+                  <span>Python</span><span>Machine Learning</span><span>Computer Vision</span><span>Flood Risk Model</span><span>AI Disaster Response</span>
+                </div>
+              </div>
+
+              <!-- Interactive 3-Photo Archival Print Deck (Click to flip top print over & tuck to back) -->
+              <div class="exp-visual-col">
+                <div class="exp-photo-deck-wrap" data-photo-deck>
+                  <div class="exp-photo-deck" role="button" tabindex="0" aria-label="Flip through CipherCop 2026 photos (3 photos)">
+                    <figure class="exp-deck-card" data-deck-item="0">
+                      <span class="exp-tape" aria-hidden="true"></span>
+                      <div class="exp-deck-frame">
+                        <img src="assets/events/ciphercop-1.png" alt="CipherCop 2026 National Finals Certificate of Participation" class="exp-deck-img exp-deck-img--cert" loading="lazy" />
+                      </div>
+                      <figcaption class="exp-polaroid-cap">
+                        <span>NATIONAL FINALS CERTIFICATE</span>
+                        <span>01 / 03</span>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="exp-deck-card" data-deck-item="1">
+                      <span class="exp-tape" aria-hidden="true"></span>
+                      <div class="exp-deck-frame">
+                        <img src="assets/events/ciphercop-2.png" alt="Team of 4 on stage at CipherCop 2026 National Finals in Hyderabad" class="exp-deck-img exp-deck-img--stage" loading="lazy" />
+                      </div>
+                      <figcaption class="exp-polaroid-cap">
+                        <span>ON STAGE · HYDERABAD FINALS</span>
+                        <span>02 / 03</span>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="exp-deck-card" data-deck-item="2">
+                      <span class="exp-tape" aria-hidden="true"></span>
+                      <div class="exp-deck-frame">
+                        <img src="assets/events/ciphercop-3.png" alt="FloodFront AI flood-risk monitoring dashboard built for HYDRAA" class="exp-deck-img exp-deck-img--ui" loading="lazy" />
+                      </div>
+                      <figcaption class="exp-polaroid-cap">
+                        <span>FLOODFRONT · AI RISK MODEL</span>
+                        <span>03 / 03</span>
+                      </figcaption>
+                    </figure>
+                  </div>
+
+                  <div class="exp-deck-controls">
+                    <div class="exp-deck-dots" role="tablist" aria-label="Select CipherCop photo">
+                      <button type="button" class="exp-deck-dot is-active" data-deck-goto="0" aria-label="Photo 1: Certificate">01</button>
+                      <button type="button" class="exp-deck-dot" data-deck-goto="1" aria-label="Photo 2: Stage Finals">02</button>
+                      <button type="button" class="exp-deck-dot" data-deck-goto="2" aria-label="Photo 3: FloodFront UI">03</button>
+                    </div>
+                    <span class="exp-deck-hint">CLICK PHOTO TO FLIP ↻</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EVENT 02 · GOOGLE "MY 2027: MAKE IT HAPPEN NIGHT" WORKSHOP -->
+        <article class="exp-card exp-c2 has-photo" id="exp-card-2" data-exp-index="02">
+          <button type="button" class="exp-folder-tab tab-pos-2" data-jump-card="exp-card-2">
+            <span>02</span> · GOOGLE WORKSHOP
+          </button>
+          <div class="exp-card-surface">
+            <div class="exp-card-top">
+              <div class="exp-meta-line">
+                <span class="exp-num">02 / 04</span>
+                <span class="exp-dot" aria-hidden="true">•</span>
+                <span class="exp-date">DEC 2026 · ONLINE</span>
+              </div>
+              <span class="exp-stamp-seal">TOP GAME CREATOR ✦</span>
+            </div>
+
+            <div class="exp-card-grid">
+              <div class="exp-copy-col">
+                <h4 class="exp-title">MY 2027: MAKE IT HAPPEN NIGHT</h4>
+                <p class="exp-role">Award: Top Game Creator · Google Student Ambassador Program</p>
+                <p class="exp-desc">Built and presented an original 2027 builder roadmap during Google's online creative workshop—pairing a structured goal plan with a tactile linen vision board made in Nano Banana and a custom 60-second soundtrack composed with Lyria. Awarded Top Game Creator for originality and creative direction.</p>
+                <div class="exp-tags">
+                  <span>Gemini</span><span>Nano Banana</span><span>Lyria</span><span>Creative Direction</span><span>Google Workshop</span>
+                </div>
+              </div>
+
+              <!-- Pinned Polaroid Certificate Frame (3D hover tilt) -->
+              <div class="exp-visual-col">
+                <figure class="exp-polaroid" data-tilt-polaroid>
+                  <span class="exp-tape" aria-hidden="true"></span>
+                  <div class="exp-polaroid-frame">
+                    <img src="assets/events/google-2027-workshop.png" alt="Google Top Game Creator Certificate — My 2027: Make It Happen Night" loading="lazy" />
+                  </div>
+                  <figcaption class="exp-polaroid-cap">
+                    <span>TOP GAME CREATOR // GOOGLE</span>
+                    <span>18.12.2026</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EVENT 03 · WEB3WAVE 2026 (2ND PLACE · 3-PHOTO ARCHIVAL PRINT DECK) -->
+        <article class="exp-card exp-c3 has-photo" id="exp-card-3" data-exp-index="03">
+          <button type="button" class="exp-folder-tab tab-pos-3" data-jump-card="exp-card-3">
+            <span>03</span> · WEB3WAVE
+          </button>
+          <div class="exp-card-surface">
+            <div class="exp-card-top">
+              <div class="exp-meta-line">
+                <span class="exp-num">03 / 04</span>
+                <span class="exp-dot" aria-hidden="true">•</span>
+                <span class="exp-date">31 OCT 2026 · CIT CHENNAI</span>
+              </div>
+              <span class="exp-stamp-seal">2ND PLACE ✦</span>
+            </div>
+
+            <div class="exp-card-grid">
+              <div class="exp-copy-col">
+                <h4 class="exp-title">WEB3WAVE · TEZOS HACKATHON</h4>
+                <p class="exp-role">Team Block Wave · Web3 &amp; Frontend · Team of 4</p>
+                <p class="exp-desc">Secured 2nd Place at Web3Wave — Build The Decentralized Future, organized by Tezos Nexus CIT. Built D.A.R.T, a zero-upload document verification workspace hashing files locally via Web Crypto SHA-256 and anchoring immutable proof records on Tezos Shadownet.</p>
+                <div class="exp-tags">
+                  <span>Tezos</span><span>SmartPy</span><span>Taquito</span><span>Web Crypto SHA-256</span><span>React</span>
+                </div>
+              </div>
+
+              <!-- Interactive 3-Photo Archival Print Deck (Click to flip top print over & tuck to back) -->
+              <div class="exp-visual-col">
+                <div class="exp-photo-deck-wrap" data-photo-deck>
+                  <div class="exp-photo-deck" role="button" tabindex="0" aria-label="Flip through Web3Wave 2026 photos (3 photos)">
+                    <figure class="exp-deck-card" data-deck-item="0">
+                      <span class="exp-tape" aria-hidden="true"></span>
+                      <div class="exp-deck-frame">
+                        <img src="assets/events/web3wave-1.png" alt="Web3Wave 2026 2nd Place Certificate of Merit — Tezos Nexus CIT" class="exp-deck-img exp-deck-img--cert" loading="lazy" />
+                      </div>
+                      <figcaption class="exp-polaroid-cap">
+                        <span>2ND PLACE CERTIFICATE</span>
+                        <span>01 / 03</span>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="exp-deck-card" data-deck-item="1">
+                      <span class="exp-tape" aria-hidden="true"></span>
+                      <div class="exp-deck-frame">
+                        <img src="assets/events/web3wave-2.png" alt="Team Block Wave holding 2nd Place certificates at Web3Wave CIT Chennai" class="exp-deck-img exp-deck-img--stage" loading="lazy" />
+                      </div>
+                      <figcaption class="exp-polaroid-cap">
+                        <span>TEAM BLOCK WAVE · AWARDS</span>
+                        <span>02 / 03</span>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="exp-deck-card" data-deck-item="2">
+                      <span class="exp-tape" aria-hidden="true"></span>
+                      <div class="exp-deck-frame">
+                        <img src="assets/projects/dart.png" alt="D.A.R.T Decentralized Authentication and Record Tracking workspace" class="exp-deck-img exp-deck-img--ui" loading="lazy" />
+                      </div>
+                      <figcaption class="exp-polaroid-cap">
+                        <span>D.A.R.T · TEZOS WORKSPACE</span>
+                        <span>03 / 03</span>
+                      </figcaption>
+                    </figure>
+                  </div>
+
+                  <div class="exp-deck-controls">
+                    <div class="exp-deck-dots" role="tablist" aria-label="Select Web3Wave photo">
+                      <button type="button" class="exp-deck-dot is-active" data-deck-goto="0" aria-label="Photo 1: 2nd Place Certificate">01</button>
+                      <button type="button" class="exp-deck-dot" data-deck-goto="1" aria-label="Photo 2: Team Block Wave">02</button>
+                      <button type="button" class="exp-deck-dot" data-deck-goto="2" aria-label="Photo 3: D.A.R.T UI">03</button>
+                    </div>
+                    <span class="exp-deck-hint">CLICK PHOTO TO FLIP ↻</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EVENT 04 · MAURYA COACHING CENTRE (TEACHING & MENTORING) -->
+        <article class="exp-card exp-c4 has-photo" id="exp-card-4" data-exp-index="04">
+          <button type="button" class="exp-folder-tab tab-pos-4" data-jump-card="exp-card-4">
+            <span>04</span> · TEACHING
+          </button>
+          <div class="exp-card-surface">
+            <div class="exp-card-top">
+              <div class="exp-meta-line">
+                <span class="exp-num">04 / 04</span>
+                <span class="exp-dot" aria-hidden="true">•</span>
+                <span class="exp-date">ONGOING · CHENNAI</span>
+              </div>
+              <span class="exp-stamp-seal">TUTOR &amp; MENTOR ✦</span>
+            </div>
+
+            <div class="exp-card-grid">
+              <div class="exp-copy-col">
+                <h4 class="exp-title">MAURYA COACHING CENTRE</h4>
+                <p class="exp-role">Tutor &amp; Academic Mentor · Tuition Batches</p>
+                <p class="exp-desc">Teaching math, science, and foundational problem-solving to students at Maurya Coaching Centre (MCC). Explaining tough concepts clearly until they click has been one of the best ways to sharpen my own clarity and engineering craft.</p>
+                <div class="exp-tags">
+                  <span>Teaching</span><span>Mentoring</span><span>Mathematics</span><span>Problem Solving</span><span>MCC</span>
+                </div>
+              </div>
+
+              <div class="exp-visual-col">
+                <figure class="exp-polaroid" data-tilt-polaroid>
+                  <span class="exp-tape" aria-hidden="true"></span>
+                  <div class="exp-polaroid-frame is-emblem">
+                    <img src="assets/events/maurya-coaching-centre.png" alt="Maurya Coaching Centre (MCC) Emblem" loading="lazy" />
+                  </div>
+                  <figcaption class="exp-polaroid-cap">
+                    <span>MAURYA COACHING CENTRE // MCC</span>
+                    <span>CHENNAI</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. FULL-BLEED EDITORIAL CONTACT FINALE (Matte Persimmon + Monumental Name)
+         ========================================================= -->
+    <footer class="footer-wrap" id="contact">
+      <div class="footer-inner" id="footer-card">
+        <div class="footer-top-strip">
+          <span class="footer-avail-pill">
+            <span class="avail-dot" aria-hidden="true"></span>
+            OPEN FOR HACKATHONS, INTERNSHIPS &amp; SELECT BUILDS · CHENNAI
+          </span>
+          <a href="#top" class="footer-top-pill">Back to top ↑</a>
+        </div>
+
+        <div class="footer-main-row">
+          <div class="footer-copy">
+            <p class="footer-headline" id="footer-headline">Let's craft something <em class="footer-serif">unforgettable.</em></p>
+            <p class="footer-lead">Got a hackathon build, creative experiment, or studio project? Drop a note and let's make it move.</p>
+          </div>
+
+          <div class="footer-cta-stack">
+            <button type="button" class="copy-email-pill" id="copy-email-btn" data-email="prasannaramcollege@gmail.com">
+              <span class="copy-email-label" id="copy-email-label">prasannaramcollege@gmail.com</span>
+              <span class="copy-email-badge" id="copy-email-badge">Copy</span>
+            </button>
+            <div class="footer-links-row">
+              <a href="https://github.com/Prasanna-Ram-SJ" target="_blank" rel="noopener noreferrer" class="footer-social-pill">
+                <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+                <span>GitHub ↗</span>
+              </a>
+              <a href="https://www.linkedin.com/in/prasanna-ram-165a99437/" target="_blank" rel="noopener noreferrer" class="footer-social-pill">
+                <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+                </svg>
+                <span>LinkedIn ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <span>© 2026 PRASANNA RAM SJ — HANDMADE IN CODE</span>
+          <span>CHENNAI, TAMIL NADU, INDIA</span>
+        </div>
+
+        <div class="footer-monument-wrap" aria-label="Prasanna Ram">
+          <span class="footer-monument-name" id="footer-monument-name">PRASANNA RAM</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       8. IMAGE-TO-CENTER + SLIDING DETAILS PANEL (Two-Part Morph)
+       ========================================================= -->
+  <div class="case-backdrop" id="case-backdrop" aria-hidden="true"></div>
+  <aside class="case-drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" data-layout="text-left">
+    <div class="case-box-grid" id="case-box-grid">
+      <!-- CLIPPED SLOT FOR SLIDING TEXT PANEL (Emerges from behind the Image) -->
+      <div class="case-text-clip" id="case-text-clip">
+        <div class="case-text-col" id="case-text-col">
+          <div class="case-top-row">
+            <div class="case-top-meta">
+              <span class="case-pass-code" id="drawer-pass-code">NO. 01</span>
+              <span class="case-cat-badge" id="drawer-cat">COMPILER / WEBGL2</span>
+            </div>
+            <button type="button" class="case-close-btn" id="drawer-close-btn" aria-label="Close project">
+              <span>Tear &amp; Close</span>
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+
+          <div class="case-heading-block">
+            <h2 class="case-title" id="drawer-title">PRISM ENGINE</h2>
+            <p class="case-subtitle" id="drawer-subtitle">Visual Compiler &amp; Real-Time Shader Debugger</p>
+          </div>
+
+          <div class="case-tabs" role="tablist">
+            <button type="button" class="case-tab-btn is-active" data-case-tab="overview" role="tab" aria-selected="true">Overview</button>
+            <button type="button" class="case-tab-btn" data-case-tab="notes" role="tab" aria-selected="false">Build Notes</button>
+          </div>
+
+          <div class="case-tab-body" id="case-tab-overview">
+            <p class="case-pitch" id="drawer-highlight"></p>
+            <div class="case-metrics" id="drawer-metrics"></div>
+            <div class="case-stack" id="drawer-stack"></div>
+          </div>
+
+          <div class="case-tab-body" id="case-tab-notes" hidden>
+            <div class="case-notes-stack">
+              <div class="case-note-line"><strong>01 · CHALLENGE</strong><p id="drawer-challenge"></p></div>
+              <div class="case-note-line"><strong>02 · CRAFT</strong><p id="drawer-craft"></p></div>
+              <div class="case-note-line"><strong>03 · OUTCOME</strong><p id="drawer-outcome"></p></div>
+            </div>
+          </div>
+
+          <div class="case-bottom-bar">
+            <div class="case-cta-row">
+              <a href="#contact" class="case-cta case-cta-primary" id="drawer-live-link" target="_blank" rel="noopener noreferrer">Live Preview ↗</a>
+              <a href="https://github.com/Prasanna-Ram-SJ" class="case-cta case-cta-ghost" id="drawer-repo-link" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            </div>
+            <span class="case-role-foot" id="drawer-role">Solo Builder · 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL-BLEED PROJECT IMAGE (Lifts from clicked card & glides to its side) -->
+      <div class="case-image-col" id="drawer-banner">
+        <div class="case-media-frame" id="drawer-media"></div>
+        <div class="case-image-overlay">
+          <div class="case-image-top">
+            <span class="case-edition-pill" id="drawer-plate-num">01 · 2026</span>
+            <span class="case-status-pill" id="drawer-status">SHIPPED</span>
+          </div>
+          <div class="case-image-foot">
+            <span id="drawer-timeline">2026 · 4 Weeks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
